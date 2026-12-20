@@ -485,6 +485,7 @@
     .submit:active { transform: translateY(0); }
     .submit:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     .submit svg { width: 17px; height: 17px; }
+    .submit:disabled { cursor: wait; opacity: .8; }
 
     .status {
       min-height: 1.5em;
@@ -775,7 +776,7 @@
 
       <div class="card">
         <h3 class="form-title">Aapki details</h3>
-        <form id="sketch-form" action="https://formsubmit.co/bhrinox.studio@gmail.com" method="POST" enctype="multipart/form-data">
+        <form id="sketch-form" action="https://formsubmit.co/brahmvidram@gmail.com" method="POST" enctype="multipart/form-data">
           <input type="hidden" name="_subject" value="Nayi sketch request - Chhaava.Nazrr">
           <input type="hidden" name="_template" value="table">
           <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -957,7 +958,22 @@
       status.classList.remove("success");
       submitButton.disabled = true;
       form.setAttribute("aria-busy", "true");
-      status.textContent = "Aapki request bheji ja rahi hai...";
+      let countdownTimer;
+      const countdown = new Promise((resolve) => {
+        let secondsRemaining = 10;
+        status.textContent = `Aapki request bheji ja rahi hai... ${secondsRemaining}`;
+        countdownTimer = window.setInterval(() => {
+          secondsRemaining -= 1;
+          status.textContent = secondsRemaining === 0
+            ? "0 — confirmation aa rahi hai..."
+            : `Aapki request bheji ja rahi hai... ${secondsRemaining}`;
+
+          if (secondsRemaining === 0) {
+            window.clearInterval(countdownTimer);
+            resolve();
+          }
+        }, 1000);
+      });
 
       try {
         const requestCode = createRequestCode();
@@ -975,9 +991,11 @@
           throw new Error(typeof result.message === "string" ? result.message : "FormSubmit ne request accept nahi ki.");
         }
 
+        await countdown;
         status.textContent = "";
         showConfirmation(requestCode);
       } catch (error) {
+        window.clearInterval(countdownTimer);
         console.error("Sketch request submission failed:", error);
         status.classList.remove("success");
         status.textContent = error instanceof Error
