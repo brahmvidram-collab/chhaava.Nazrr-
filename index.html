@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171411">
+  <meta name="description" content="Chhaava.Nazrr se apni pasand ka custom sketch banwayein.">
+  <title>Apna Sketch Banwayein | Chhaava.Nazrr</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #171411;
+      --panel: #211d18;
+      --panel-raised: #29231d;
+      --paper: #f0e5d1;
+      --ink: #f6f0e5;
+      --muted: #b7ab98;
+      --accent: #e7a84c;
+      --accent-light: #f0c47e;
+      --accent-dark: #21170a;
+      --line: #453b30;
+      --error: #ff9a86;
+      --success: #aad9ac;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 10%, rgba(190, 117, 41, .15), transparent 38rem),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+
+    .page {
+      width: min(100% - 40px, 1120px);
+      margin: 0 auto;
+      padding: 26px 0 42px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 48px;
+      animation: rise-in .7s both;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      font-size: .9rem;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      color: var(--accent);
+    }
+
+    .brand-mark svg { width: 19px; height: 19px; }
+
+    .top-link {
+      color: var(--muted);
+      font-size: .88rem;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .top-link:hover, .footer-link:hover { color: var(--accent-light); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.03fr) minmax(340px, .97fr);
+      align-items: center;
+      gap: clamp(24px, 5vw, 72px);
+      min-height: 540px;
+      padding: 46px 0 54px;
+    }
+
+    .hero-copy { animation: rise-in .8s .08s both; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 17px;
+      color: var(--accent);
+      font-size: .76rem;
+      font-weight: 750;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 27px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1 {
+      max-width: 650px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3rem, 6.5vw, 5.55rem);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: 1.03;
+    }
+
+    h1 span { color: var(--accent); font-style: italic; }
+
+    .hero-intro {
+      max-width: 510px;
+      margin: 23px 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.6vw, 1.1rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 29px;
+    }
+
+    .primary-link {
+      display: inline-flex;
+      min-height: 49px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 19px;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-dark);
+      font-size: .91rem;
+      font-weight: 750;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+
+    .primary-link:hover {
+      transform: translateY(-2px);
+      background: var(--accent-light);
+      box-shadow: 0 8px 26px rgba(231, 168, 76, .2);
+    }
+
+    .primary-link svg { width: 17px; height: 17px; }
+
+    .artist-note {
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .artwork {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      width: min(100%, 490px);
+      justify-self: end;
+      animation: rise-in .9s .18s both;
+    }
+
+    .artwork::before {
+      position: absolute;
+      inset: 9% 5% 1% 10%;
+      border: 1px solid rgba(231, 168, 76, .22);
+      border-radius: 48% 48% 45% 45%;
+      content: "";
+      transform: rotate(7deg);
+    }
+
+    .qr-panel {
+      position: relative;
+      width: min(100%, 390px);
+      margin-left: auto;
+      padding: 25px 22px 22px;
+      border: 1px solid rgba(231, 168, 76, .28);
+      border-radius: 16px;
+      background: linear-gradient(145deg, #29231d, #1d1915 72%);
+      text-align: center;
+      box-shadow: 0 26px 50px rgba(0, 0, 0, .3);
+    }
+
+    .qr-kicker {
+      margin: 0 0 16px;
+      color: var(--accent);
+      font-size: .73rem;
+      font-weight: 750;
+      letter-spacing: .16em;
+    }
+
+    .qr-card {
+      width: min(100%, 286px);
+      margin: 0 auto;
+      padding: 12px;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .24);
+    }
+
+    .qr-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      image-rendering: pixelated;
+    }
+
+    .art-float { animation: gentle-float 5s ease-in-out infinite; }
+
+    .qr-note {
+      margin: 15px 0 0;
+      color: var(--ink);
+      font-size: .91rem;
+      font-weight: 650;
+      letter-spacing: .02em;
+      overflow-wrap: anywhere;
+    }
+
+    .art-caption {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      margin: 14px 0 0 auto;
+      padding: 11px 15px;
+      border: 1px solid rgba(231, 168, 76, .32);
+      border-radius: 8px;
+      background: rgba(33, 29, 24, .93);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: .95rem;
+      font-style: italic;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .2);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin: 6px 0 62px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--line);
+    }
+
+    .step {
+      min-height: 104px;
+      padding: 20px 22px;
+      background: rgba(33, 29, 24, .88);
+    }
+
+    .step-number {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--accent);
+      font-size: .72rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+    }
+
+    .step p { margin: 0; color: var(--ink); font-size: .9rem; }
+
+    .request-section {
+      display: grid;
+      grid-template-columns: minmax(220px, .72fr) minmax(0, 1.28fr);
+      align-items: start;
+      gap: clamp(28px, 6vw, 82px);
+      padding: 22px 0 54px;
+      scroll-margin-top: 28px;
+    }
+
+    .section-heading { position: sticky; top: 24px; }
+
+    .section-heading h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 500;
+      letter-spacing: -.035em;
+      line-height: 1.12;
+    }
+
+    .section-heading p:last-child {
+      max-width: 300px;
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: .93rem;
+    }
+
+    .card {
+      padding: clamp(22px, 4vw, 38px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(33, 29, 24, .94);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .2);
+    }
+
+    .form-title {
+      margin: 0 0 24px;
+      font-size: 1.12rem;
+      font-weight: 650;
+    }
+
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 16px;
+    }
+
+    .field { min-width: 0; }
+    .field-full { grid-column: 1 / -1; }
+
+    label, .field-label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: .88rem;
+      font-weight: 650;
+    }
+
+    .required { color: var(--accent); }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      outline: none;
+      background: #191612;
+      color: var(--ink);
+      font: inherit;
+      transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    input:not([type="file"]) {
+      min-height: 48px;
+      padding: 10px 13px;
+    }
+
+    textarea {
+      min-height: 108px;
+      padding: 12px 13px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+      background: #1d1914;
+      box-shadow: 0 0 0 3px rgba(231, 168, 76, .13);
+    }
+
+    input::placeholder, textarea::placeholder { color: #84796b; }
+
+    .upload-box {
+      padding: 18px;
+      border: 1px dashed #76634b;
+      border-radius: 11px;
+      background: rgba(231, 168, 76, .045);
+      transition: border-color .2s ease, background .2s ease;
+    }
+
+    .upload-box:focus-within, .upload-box:hover {
+      border-color: var(--accent);
+      background: rgba(231, 168, 76, .075);
+    }
+
+    .upload-trigger {
+      position: relative;
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      gap: 9px;
+      margin: 1px 0 0;
+      padding: 0 13px;
+      overflow: hidden;
+      border: 1px solid #62513c;
+      border-radius: 7px;
+      background: var(--panel-raised);
+      color: var(--ink);
+      font-size: .85rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .upload-trigger svg { width: 17px; height: 17px; color: var(--accent); }
+
+    .file-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .upload-hint, .privacy {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: .79rem;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .preview-grid:empty { display: none; }
+
+    .preview-grid img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel-raised);
+      object-fit: cover;
+    }
+
+    .consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 21px 0 17px;
+      color: var(--muted);
+      font-size: .81rem;
+      font-weight: 400;
+    }
+
+    .consent input {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 auto;
+      margin: 3px 0 0;
+      accent-color: var(--accent);
+    }
+
+    .submit {
+      display: flex;
+      width: 100%;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-dark);
+      font: inherit;
+      font-size: .91rem;
+      font-weight: 750;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+
+    .submit:hover {
+      transform: translateY(-1px);
+      background: var(--accent-light);
+      box-shadow: 0 8px 24px rgba(231, 168, 76, .17);
+    }
+
+    .submit:active { transform: translateY(0); }
+    .submit:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .submit svg { width: 17px; height: 17px; }
+
+    .status {
+      min-height: 1.5em;
+      margin: 10px 0 0;
+      color: var(--error);
+      font-size: .84rem;
+    }
+
+    .status.success { color: var(--success); }
+
+    .privacy {
+      margin-top: 15px;
+      line-height: 1.6;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding-top: 21px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .footer p { margin: 0; }
+    .footer-link { color: var(--accent); text-decoration: none; transition: color .2s ease; }
+
+    .confirmation-dialog {
+      width: min(100% - 32px, 540px);
+      max-height: min(90vh, 760px);
+      overflow-y: auto;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel);
+      color: var(--ink);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .45);
+    }
+
+    .confirmation-dialog::backdrop {
+      background: rgba(0, 0, 0, .76);
+      backdrop-filter: blur(5px);
+    }
+
+    .confirmation-content { text-align: center; }
+
+    .success-mark {
+      display: grid;
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 15px;
+      place-items: center;
+      border: 2px solid #65d98b;
+      border-radius: 50%;
+      background: rgba(101, 217, 139, .1);
+      color: #65d98b;
+      animation: success-pop .45s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .success-mark svg { width: 40px; height: 40px; }
+
+    .success-mark path {
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      animation: check-draw .45s .2s ease forwards;
+    }
+
+    .confirmation-dialog h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.7rem, 6vw, 2.2rem);
+      line-height: 1.2;
+    }
+
+    .confirmation-intro {
+      margin: 10px 0 22px;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .confirmation-details {
+      display: grid;
+      gap: 0;
+      margin: 0;
+      padding: 5px 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel-raised);
+      text-align: left;
+    }
+
+    .confirmation-details div {
+      display: grid;
+      grid-template-columns: minmax(110px, .7fr) minmax(0, 1.3fr);
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .confirmation-details div:last-child { border-bottom: 0; }
+    .confirmation-details dt { color: var(--muted); font-size: .82rem; }
+    .confirmation-details dd { margin: 0; overflow-wrap: anywhere; font-size: .86rem; }
+    #confirmation-address { white-space: pre-wrap; }
+
+    .reference-code {
+      margin: 17px 0;
+      padding: 11px 14px;
+      border: 1px dashed var(--accent);
+      border-radius: 9px;
+      color: var(--accent-light);
+      font-size: .9rem;
+    }
+
+    .reference-code strong {
+      margin-left: 5px;
+      color: var(--ink);
+      font-size: 1.08rem;
+      letter-spacing: .1em;
+    }
+
+    .instagram-button {
+      display: flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-dark);
+      font-size: .91rem;
+      font-weight: 750;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .instagram-button:hover { transform: translateY(-1px); background: var(--accent-light); }
+    .instagram-button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+    .confirmation-close {
+      margin-top: 13px;
+      padding: 7px 12px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: .85rem;
+      cursor: pointer;
+    }
+
+    .confirmation-close:hover { color: var(--ink); }
+
+    .honeypot {
+      position: absolute;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes gentle-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes success-pop {
+      from { opacity: 0; transform: scale(.65); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes check-draw {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr) minmax(260px, .8fr);
+        gap: 18px;
+        min-height: 470px;
+      }
+
+      .request-section { gap: 28px; }
+      .section-heading h2 { font-size: 2.2rem; }
+    }
+
+    @media (max-width: 420px) {
+      .confirmation-dialog { padding: 23px 17px; }
+      .confirmation-details { padding: 4px 11px; }
+      .confirmation-details div { grid-template-columns: 1fr; gap: 3px; }
+    }
+
+    @media (max-width: 620px) {
+      .page { width: min(100% - 32px, 500px); padding-top: 18px; }
+      .hero { grid-template-columns: 1fr; gap: 22px; padding: 48px 0 38px; }
+      .hero-copy { position: relative; z-index: 1; }
+      h1 { font-size: clamp(3rem, 13vw, 4.4rem); }
+      .hero-intro { max-width: 440px; }
+      .artwork { width: min(85%, 360px); justify-self: center; margin: -4px 0 0; }
+      .steps { grid-template-columns: 1fr; margin-bottom: 44px; }
+      .step { display: flex; min-height: 0; align-items: center; gap: 14px; padding: 15px 18px; }
+      .step-number { min-width: 28px; margin: 0; }
+      .request-section { grid-template-columns: 1fr; gap: 22px; padding: 4px 0 42px; }
+      .section-heading { position: static; }
+      .section-heading h2 { max-width: 390px; font-size: 2.45rem; }
+      .section-heading p:last-child { margin-top: 9px; }
+      .footer { align-items: flex-start; flex-direction: column; gap: 5px; }
+    }
+
+    @media (max-width: 420px) {
+      .fields { grid-template-columns: 1fr; gap: 15px; }
+      .field-full { grid-column: auto; }
+      .hero-actions { align-items: flex-start; flex-direction: column; gap: 11px; }
+      .card { padding: 21px 17px; }
+      .upload-box { padding: 14px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="topbar" aria-label="Mukhy menu">
+      <a class="brand" href="#" aria-label="Chhaava.Nazrr ka home page">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m5 19 3.2-.8L19 7.4 16.6 5 5.8 15.8 5 19Z"></path>
+            <path d="m14.8 6.8 2.4 2.4M5.5 16.2l2.3 2.3"></path>
+          </svg>
+        </span>
+        <span>CHHAAVA.NAZRR</span>
+      </a>
+      <a class="top-link" href="https://www.instagram.com/chhaava.nazrr/" target="_blank" rel="noopener noreferrer">Instagram par dekhein ↗</a>
+    </nav>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Aapki kahani, artist ke haathon</p>
+        <h1 id="hero-title">Aapki yaadein,<br>ab ek <span>sketch</span> mein.</h1>
+        <p class="hero-intro">Apni pasand ki 4 photos bhejein aur custom sketch ke liye request karein. Artist aapse aapke diye hue number par baat karega.</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#request-form">
+            Apna sketch request karein
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+          <span class="artist-note">Har chehra, ek khaas artwork.</span>
+        </div>
+      </div>
+
+      <div class="artwork art-float">
+        <div class="qr-panel">
+          <p class="qr-kicker">CHHAAVA.NAZRR • UPI</p>
+          <div class="qr-card">
+            <img src="./upi-qr.png" alt="Chhaava.Nazrr UPI payment QR code" width="444" height="444">
+          </div>
+          <p class="qr-note">Scan karein aur UPI app se payment karein</p>
+        </div>
+        <span class="art-caption">Take a screenshot of this QR</span>
+      </div>
+    </section>
+
+    <section class="steps" aria-label="Request karne ke steps">
+      <div class="step"><span class="step-number">01</span><p>Apni 4 clear photos select karein</p></div>
+      <div class="step"><span class="step-number">02</span><p>Naam, contact aur address bharein</p></div>
+      <div class="step"><span class="step-number">03</span><p>Request bhejein, artist aapse contact karega</p></div>
+    </section>
+
+    <section class="request-section" id="request-form" aria-labelledby="form-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Chaliye shuru karte hain</p>
+        <h2 id="form-heading">Apni sketch request bhejein.</h2>
+        <p>Details sahi se bharein, taaki artist aapse aasani se baat kar sake.</p>
+      </div>
+
+      <div class="card">
+        <h3 class="form-title">Aapki details</h3>
+        <form id="sketch-form" action="https://formsubmit.co/bhrinox.studio@gmail.com" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="_subject" value="Nayi sketch request - Chhaava.Nazrr">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="fields">
+            <div class="field field-full">
+              <label for="customer-name">Aapka poora naam <span class="required" aria-hidden="true">*</span></label>
+              <input id="customer-name" name="Naam" type="text" autocomplete="name" maxlength="100" placeholder="Jaise: Rahul Kumar" required>
+            </div>
+
+            <div class="field">
+              <label for="phone-one">Contact number 1 <span class="required" aria-hidden="true">*</span></label>
+              <input id="phone-one" name="Contact number 1" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+\(\) \-]{7,20}" maxlength="20" title="Sahi phone number likhein (7 se 20 characters)" required>
+            </div>
+
+            <div class="field">
+              <label for="phone-two">Contact number 2 <span class="required" aria-hidden="true">*</span></label>
+              <input id="phone-two" name="Contact number 2" type="tel" inputmode="tel" pattern="[0-9+\(\) \-]{7,20}" maxlength="20" title="Sahi phone number likhein (7 se 20 characters)" required>
+            </div>
+
+            <div class="field field-full">
+              <label for="address">Aapka poora address <span class="required" aria-hidden="true">*</span></label>
+              <textarea id="address" name="Poora address" autocomplete="street-address" maxlength="500" placeholder="Makaan / gali, area, shehar, state aur PIN code" required></textarea>
+            </div>
+
+            <div class="field field-full">
+              <span class="field-label">Apni 4 photos upload karein <span class="required" aria-hidden="true">*</span></span>
+              <div class="upload-box">
+                <label class="upload-trigger" for="photos">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 16V4m0 0L7 9m5-5 5 5"></path>
+                    <path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"></path>
+                  </svg>
+                  Photos select karein
+                  <input id="photos" class="file-input" name="Photos" type="file" accept="image/jpeg,image/png,image/webp" multiple required aria-describedby="photo-hint">
+                </label>
+                <p class="upload-hint" id="photo-hint">JPG, PNG ya WebP • Kul size 10 MB tak</p>
+                <div class="preview-grid" id="photo-previews" aria-label="Select ki gayi photos"></div>
+              </div>
+            </div>
+          </div>
+
+          <label class="consent" for="data-consent">
+            <input id="data-consent" name="Email consent" type="checkbox" value="Yes" required>
+            <span>Main agree karta/karti hoon ki meri details aur photos FormSubmit ke zariye Chhaava.Nazrr ke email par bheji jaayengi.</span>
+          </label>
+
+          <button class="submit" type="submit">
+            Sketch artist ko request bhejein
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </button>
+          <p class="status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="privacy">Aapka address, phone number aur photos personal details hain. Inhe sirf sketch request ke liye bhejein. FormSubmit ke mutabik, submissions 30 din tak rakhe jaate hain.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© Chhaava.Nazrr • Aapki yaadon ka sketch</p>
+      <a class="footer-link" href="https://www.instagram.com/chhaava.nazrr/" target="_blank" rel="noopener noreferrer">Instagram par @chhaava.Nazrr ↗</a>
+    </footer>
+  </main>
+
+  <dialog class="confirmation-dialog" id="confirmation-dialog" aria-labelledby="confirmation-title">
+    <div class="confirmation-content">
+      <div class="success-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m5 12.5 4.5 4.5L19 7"></path>
+        </svg>
+      </div>
+      <h2 id="confirmation-title">Request bhej di gayi!</h2>
+      <p class="confirmation-intro">Aapki sketch request receive ho gayi hai. Neeche apni bheji hui details check karein.</p>
+      <dl class="confirmation-details">
+        <div><dt>Naam</dt><dd id="confirmation-name"></dd></div>
+        <div><dt>Contact 1</dt><dd id="confirmation-phone-one"></dd></div>
+        <div><dt>Contact 2</dt><dd id="confirmation-phone-two"></dd></div>
+        <div><dt>Address</dt><dd id="confirmation-address"></dd></div>
+        <div><dt>Photos</dt><dd id="confirmation-photos"></dd></div>
+      </dl>
+      <p class="reference-code">Aapka request code:<strong id="confirmation-code"></strong></p>
+      <a class="instagram-button" href="https://www.instagram.com/chhaava.nazrr?avpt=Mmxhd2p4eDk4MW1j">
+        Instagram profile par jaayein
+      </a>
+      <button class="confirmation-close" id="confirmation-close" type="button">Band karein</button>
+    </div>
+  </dialog>
+
+  <script>
+    const form = document.getElementById("sketch-form");
+    const photoInput = document.getElementById("photos");
+    const photoPreviews = document.getElementById("photo-previews");
+    const status = document.getElementById("form-status");
+    const confirmationDialog = document.getElementById("confirmation-dialog");
+    const submitButton = form.querySelector(".submit");
+    const maxTotalBytes = 10 * 1024 * 1024;
+    let previewUrls = [];
+
+    function getPhotoError(photos) {
+      if (photos.length !== 4) {
+        return "Barah-e-karam theek 4 photos select karein.";
+      }
+
+      if (photos.some((photo) => !["image/jpeg", "image/png", "image/webp"].includes(photo.type))) {
+        return "Sirf JPG, PNG ya WebP photos bhej sakte hain.";
+      }
+
+      const totalBytes = photos.reduce((total, photo) => total + photo.size, 0);
+      if (totalBytes > maxTotalBytes) {
+        return "Chaaron photos ka kul size 10 MB se kam rakhein.";
+      }
+
+      return "";
+    }
+
+    function clearPreviews() {
+      previewUrls.forEach((url) => URL.revokeObjectURL(url));
+      previewUrls = [];
+      photoPreviews.replaceChildren();
+    }
+
+    photoInput.addEventListener("change", () => {
+      clearPreviews();
+      status.classList.remove("success");
+      const photos = Array.from(photoInput.files);
+      const error = getPhotoError(photos);
+
+      if (photos.length > 0) {
+        status.textContent = error || "4 photos select ho gayi hain. Neeche preview check karein.";
+        if (!error) status.classList.add("success");
+      } else {
+        status.textContent = "";
+      }
+
+      photos.slice(0, 4).forEach((photo) => {
+        const image = document.createElement("img");
+        const url = URL.createObjectURL(photo);
+        previewUrls.push(url);
+        image.src = url;
+        image.alt = "Select ki gayi photo ka preview";
+        photoPreviews.append(image);
+      });
+    });
+
+    function createRequestCode() {
+      const randomBytes = new Uint8Array(4);
+      window.crypto.getRandomValues(randomBytes);
+      return `CN-${Array.from(randomBytes, (byte) => byte.toString(16).padStart(2, "0")).join("").toUpperCase()}`;
+    }
+
+    function showConfirmation(requestCode) {
+      document.getElementById("confirmation-name").textContent = document.getElementById("customer-name").value.trim();
+      document.getElementById("confirmation-phone-one").textContent = document.getElementById("phone-one").value.trim();
+      document.getElementById("confirmation-phone-two").textContent = document.getElementById("phone-two").value.trim();
+      document.getElementById("confirmation-address").textContent = document.getElementById("address").value.trim();
+      document.getElementById("confirmation-photos").textContent = Array.from(photoInput.files, (photo) => photo.name).join(", ");
+      document.getElementById("confirmation-code").textContent = requestCode;
+      confirmationDialog.scrollTop = 0;
+      confirmationDialog.showModal();
+    }
+
+    document.getElementById("confirmation-close").addEventListener("click", () => {
+      confirmationDialog.close();
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const error = getPhotoError(Array.from(photoInput.files));
+
+      if (error) {
+        status.classList.remove("success");
+        status.textContent = error;
+        photoInput.focus();
+        return;
+      }
+
+      status.textContent = "";
+      status.classList.remove("success");
+      submitButton.disabled = true;
+      form.setAttribute("aria-busy", "true");
+      status.textContent = "Aapki request bheji ja rahi hai...";
+
+      try {
+        const requestCode = createRequestCode();
+        const formData = new FormData(form);
+        formData.append("Request code", requestCode);
+        const ajaxEndpoint = form.action.replace("https://formsubmit.co/", "https://formsubmit.co/ajax/");
+        const response = await fetch(ajaxEndpoint, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: formData
+        });
+        const result = await response.json();
+
+        if (!response.ok || String(result.success).toLowerCase() !== "true") {
+          throw new Error(typeof result.message === "string" ? result.message : "FormSubmit ne request accept nahi ki.");
+        }
+
+        status.textContent = "";
+        showConfirmation(requestCode);
+      } catch (error) {
+        console.error("Sketch request submission failed:", error);
+        status.classList.remove("success");
+        status.textContent = error instanceof Error
+          ? `Request bhejne mein dikkat aayi: ${error.message}`
+          : "Request bhejne mein dikkat aayi. Internet check karke dobara try karein.";
+      } finally {
+        submitButton.disabled = false;
+        form.removeAttribute("aria-busy");
+      }
+    });
+  </script>
+</body>
+</html>
